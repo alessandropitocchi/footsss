@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Grid Five</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Oswald:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=grid-five-min" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="match-header">
+        <div class="brand-lockup">
+          <span class="brand-symbol">GF</span>
+          <div>
+            <h1>Grid Five</h1>
+            <p>Calcio tattico a turni</p>
+          </div>
+        </div>
+        <button id="newGameBtn" class="btn btn-secondary" type="button">Nuova partita</button>
+      </header>
+
+      <section class="score-strip" aria-label="Punteggio">
+        <div class="score-team score-team--ai">
+          <span>AI</span>
+          <strong id="aiScore">0</strong>
+        </div>
+        <div class="score-center">
+          <span id="turnCounter">1º tempo · 1/25</span>
+          <strong>Muove <b id="phaseLabel">Tu</b></strong>
+        </div>
+        <div class="score-team score-team--you">
+          <span>Tu</span>
+          <strong id="humanScore">0</strong>
+        </div>
+      </section>
+
+      <div class="game-grid">
+        <section class="field-stage" aria-label="Campo">
+          <div class="field-rail field-rail--top"><span class="goal-mouth"></span></div>
+
+          <div class="field-frame">
+            <div id="board" class="grid-board" aria-label="Campo a griglia"></div>
+          </div>
+
+          <div class="field-rail field-rail--bottom"><span class="goal-mouth"></span></div>
+
+          <div class="legend-row" aria-label="Legenda">
+            <span><i class="dot dot--you"></i> Tu</span>
+            <span><i class="dot dot--ai"></i> AI</span>
+            <span><i class="dot dot--ball"></i> Palla</span>
+          </div>
+        </section>
+
+        <aside class="control-deck" aria-label="Comandi">
+          <section class="state-panel">
+            <div class="status-copy">
+              <h2 id="statusTitle">Palla tua</h2>
+              <p id="statusText">Seleziona un giocatore. Muovi, passa o tira se sei oltre meta campo.</p>
+            </div>
+            <div id="actionNotice" class="action-banner">Pronto.</div>
+          </section>
+
+          <section class="readout-grid" aria-label="Stato">
+            <div class="readout">
+              <span>Possesso</span>
+              <strong id="possessionInfo">Tu · M</strong>
+            </div>
+            <div class="readout">
+              <span>Selezione</span>
+              <strong id="selectedInfo">Nessuno</strong>
+            </div>
+            <div class="readout readout--wide">
+              <span>Prossima scelta</span>
+              <strong id="actionHint">Seleziona un giocatore</strong>
+            </div>
+          </section>
+
+          <section class="command-panel" aria-label="Azioni">
+            <h3>Azioni</h3>
+            <div class="command-grid">
+              <button id="passBtn" class="btn btn-primary" type="button" disabled>Passa</button>
+              <button id="shootBtn" class="btn btn-primary" type="button" disabled>Tira</button>
+              <button id="tackleBtn" class="btn btn-danger" type="button" disabled>Contrasta</button>
+              <button id="endTurnBtn" class="btn btn-secondary" type="button">Fine turno</button>
+            </div>
+          </section>
+
+          <section id="shotPanel" class="choice-panel hidden" aria-label="Scelta tiro">
+            <h3>Tiro</h3>
+            <p>Scegli il settore della porta.</p>
+            <div class="choice-grid">
+              <button data-shot="left" class="btn btn-primary" type="button">Sinistra</button>
+              <button data-shot="center" class="btn btn-primary" type="button">Centro</button>
+              <button data-shot="right" class="btn btn-primary" type="button">Destra</button>
+            </div>
+          </section>
+
+          <section id="savePanel" class="choice-panel choice-panel--danger hidden" aria-label="Scelta parata">
+            <h3>L'AI tira</h3>
+            <p>Scegli dove tuffarti.</p>
+            <div class="choice-grid">
+              <button data-save="left" class="btn btn-danger" type="button">Sinistra</button>
+              <button data-save="center" class="btn btn-danger" type="button">Centro</button>
+              <button data-save="right" class="btn btn-danger" type="button">Destra</button>
+            </div>
+          </section>
+
+          <section class="log-panel">
+            <div class="section-title">
+              <h3>Cronaca</h3>
+              <span class="version-chip">ui · min</span>
+            </div>
+            <div id="eventLog" class="event-log"></div>
+          </section>
+
+          <details class="rules-panel">
+            <summary>Regole rapide</summary>
+            <div class="rule-list">
+              <p>Con palla muovi di 1. Senza palla fino a 2 passi ortogonali, anche a L.</p>
+              <p>Passaggi e tiri possono essere intercettati se la linea e' occupata.</p>
+              <p>Contrasto solo da adiacente. L'esito e' probabilistico e viene mostrato.</p>
+              <p>Tiro solo oltre meta campo. La porta ha tre settori: sinistra, centro, destra.</p>
+              <p>Quando l'AI tira, scegli il lato della parata.</p>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </main>
+
+    <div id="overlay" class="overlay hidden" aria-live="assertive">
+      <div class="overlay-card">
+        <strong id="overlayTitle" class="overlay-title">GOL</strong>
+        <span id="overlaySub" class="overlay-sub"></span>
+      </div>
+    </div>
+
+    <script src="src/app.js?v=grid-five-min"></script>
+  </body>
+</html>
